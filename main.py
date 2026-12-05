@@ -29,12 +29,14 @@ LIMIT = 1000
 def build_text():
     text = ENTRY
     if len(text) > LIMIT:
-        text = text[:LIMIT].rstrip()
-        if " " in text:
-            text = text[:text.rfind(" ")].rstrip()
-        text = text.rstrip(",;:").rstrip()
-        if text and text[-1] not in ".!?":
-            text += "."
+        cut = text[:LIMIT]
+        last_stop = cut.rfind(".")
+        if last_stop > 0:
+            text = cut[:last_stop + 1]
+        else:
+            text = cut.rstrip()
+            if " " in text:
+                text = text[:text.rfind(" ")].rstrip(",;:") + "."
     return text
 
 
